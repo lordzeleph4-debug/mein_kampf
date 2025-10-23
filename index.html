@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mein Kampf - lecture</title>
+    <title>Mein Kampf - Mon Combat</title>
     <style>
         body {
             background: linear-gradient(135deg, #000000, #8B0000);
@@ -155,14 +155,14 @@
 <body>
     <div class="background-image"></div>
     <header>
-        <h1>Mein Kampf</h1>
+        <h1>Mein Kampf - Mon Combat</h1>
     </header>
     <div class="container">
         <div class="creator">
             Créateur : Zeleph
         </div>
         <div class="pdf-viewer">
-            <iframe id="pdfIframe" src="meinkampf.pdf"></iframe>
+            <iframe id="pdfIframe" src="meinkampf.pdf" style="height: 100%;"></iframe>
             <button class="fullscreen-btn" onclick="openFullscreen()">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M4 4H20V20H4V4Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -174,7 +174,7 @@
         </div>
     </div>
     <div class="fullscreen" id="fullscreen" style="display: none;">
-        <iframe src="meinkampf.pdf"></iframe>
+        <iframe src="meinkampf.pdf" style="height: 100%;"></iframe>
         <button class="close-btn" onclick="closeFullscreen()">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 6L6 18M6 6L18 18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
