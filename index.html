@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Kampf</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #000000, #8B0000);
+            color: white;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        header {
+            background: rgba(255, 0, 0, 0.8);
+            padding: 20px;
+            font-size: 24px;
+            transition: background 0.5s ease;
+            cursor: pointer;
+        }
+        header:hover {
+            background: rgba(255, 0, 0, 1);
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 2s ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+        .creator {
+            margin-top: 20px;
+            font-size: 18px;
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+        .creator:hover {
+            opacity: 1;
+        }
+        .pdf-viewer {
+            width: 80%;
+            max-width: 800px;
+            margin-top: 20px;
+            transition: transform 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .pdf-viewer:hover {
+            transform: scale(1.05);
+        }
+        .pdf-viewer iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .fullscreen-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        .fullscreen-btn:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @media (max-width: 768px) {
+            header {
+                font-size: 20px;
+                padding: 15px;
+            }
+            .pdf-viewer iframe {
+                height: 400px;
+            }
+        }
+        @media (max-width: 480px) {
+            header {
+                font-size: 18px;
+                padding: 10px;
+            }
+            .pdf-viewer iframe {
+                height: 300px;
+            }
+        }
+        .fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .fullscreen iframe {
+            width: 90%;
+            height: 90%;
+            border: none;
+        }
+        .fullscreen .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        .fullscreen .close-btn:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+        .error-message {
+            color: red;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('hitler-background.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image"></div>
+    <header>
+        <h1>Mein Kampf</h1>
+    </header>
+    <div class="container">
+        <div class="creator">
+            Créateur : Zeleph
+        </div>
+        <div class="pdf-viewer">
+            <iframe id="pdfIframe" src="meinkampf.pdf"></iframe>
+            <button class="fullscreen-btn" onclick="openFullscreen()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 4H20V20H4V4Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="error-message" id="errorMessage" style="display: none;">
+            Le PDF n'a pas pu être chargé. Veuillez réessayer plus tard.
+        </div>
+    </div>
+    <div class="fullscreen" id="fullscreen" style="display: none;">
+        <iframe src="meinkampf.pdf"></iframe>
+        <button class="close-btn" onclick="closeFullscreen()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M18 6L6 18M6 6L18 18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </button>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const header = document.querySelector('header');
+            const container = document.querySelector('.container');
+            const pdfIframe = document.getElementById('pdfIframe');
+            const errorMessage = document.getElementById('errorMessage');
+
+            header.addEventListener('click', () => {
+                container.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            pdfIframe.onerror = () => {
+                errorMessage.style.display = 'block';
+            };
+
+            // Ajouter un écouteur d'événements pour ajuster la taille du PDF
+            pdfIframe.onload = () => {
+                const iframeDocument = pdfIframe.contentDocument || pdfIframe.contentWindow.document;
+                const iframeBody = iframeDocument.body;
+                iframeBody.style.zoom = '1.2'; // Ajustez cette valeur selon vos besoins
+            };
+        });
+
+        function openFullscreen() {
+            const fullscreen = document.getElementById('fullscreen');
+            fullscreen.style.display = 'flex';
+        }
+
+        function closeFullscreen() {
+            const fullscreen = document.getElementById('fullscreen');
+            fullscreen.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
