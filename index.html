@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mein Kampf - Mon Combat</title>
+    <title>Mein Kampf - uncensored</title>
     <style>
         body {
             background: linear-gradient(135deg, #000000, #8B0000);
@@ -57,7 +57,7 @@
         }
         .pdf-viewer iframe {
             width: 100%;
-            height: 60vw; /* Utiliser une unité relative pour l'adapter aux petits écrans */
+            height: 600px;
             border: none;
             background: white;
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -76,6 +76,34 @@
         .fullscreen-btn:hover {
             background: rgba(255, 255, 255, 1);
         }
+        .download-section {
+            background: rgba(255, 0, 0, 0.8);
+            padding: 20px;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s ease;
+        }
+        .download-section:hover {
+            background: rgba(255, 0, 0, 1);
+        }
+        .download-btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            padding: 15px 30px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            font-size: 18px;
+            color: white;
+        }
+        .download-btn:hover {
+            background: rgba(0, 0, 0, 1);
+        }
         @keyframes fadeIn {
             from {
                 opacity: 0;
@@ -90,7 +118,7 @@
                 padding: 15px;
             }
             .pdf-viewer iframe {
-                height: 40vw; /* Ajuster la hauteur pour les tablettes */
+                height: 400px;
             }
         }
         @media (max-width: 480px) {
@@ -99,7 +127,7 @@
                 padding: 10px;
             }
             .pdf-viewer iframe {
-                height: 30vw; /* Ajuster la hauteur pour les téléphones */
+                height: 300px;
             }
         }
         .fullscreen {
@@ -162,7 +190,7 @@
             Créateur : Zeleph
         </div>
         <div class="pdf-viewer">
-            <iframe id="pdfIframe" src="meinkampf.pdf" style="height: 100%;"></iframe>
+            <iframe id="pdfIframe" src="meinkampf.pdf"></iframe>
             <button class="fullscreen-btn" onclick="openFullscreen()">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M4 4H20V20H4V4Z" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -173,8 +201,13 @@
             Le PDF n'a pas pu être chargé. Veuillez réessayer plus tard.
         </div>
     </div>
+    <div class="download-section">
+        <button class="download-btn" onclick="downloadPDF()">
+            Télécharger Mein Kampf
+        </button>
+    </div>
     <div class="fullscreen" id="fullscreen" style="display: none;">
-        <iframe src="meinkampf.pdf" style="height: 100%;"></iframe>
+        <iframe src="meinkampf.pdf"></iframe>
         <button class="close-btn" onclick="closeFullscreen()">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 6L6 18M6 6L18 18" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -212,6 +245,13 @@
         function closeFullscreen() {
             const fullscreen = document.getElementById('fullscreen');
             fullscreen.style.display = 'none';
+        }
+
+        function downloadPDF() {
+            const link = document.createElement('a');
+            link.href = 'meinkampf.pdf';
+            link.download = 'Mein_Kampf.pdf';
+            link.click();
         }
     </script>
 </body>
